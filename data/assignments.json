@@ -1,0 +1,14 @@
+[
+    {
+        "title": "Mathematics Assignment",
+        "subject": "Mathematics",
+        "due_date": "2026-07-15",
+        "priority": "High"
+    },
+    {
+        "title": "Science Project",
+        "subject": "Science",
+        "due_date": "2026-07-18",
+        "priority": "Medium"
+    }
+]

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Campus Companion AI — Your Intelligent School Workspace</title>
+<meta name="description" content="Campus Companion AI — one place for assignments, events, notices, library reminders and AI assistance." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ============ SCREEN 1: WELCOME ============ -->
+<section id="screen-welcome" class="screen active">
+  <div class="floaters" aria-hidden="true">
+    <span class="floater f1">📘</span><span class="floater f2">🏆</span>
+    <span class="floater f3">📚</span><span class="floater f4">🎉</span>
+    <span class="floater f5">📝</span><span class="floater f6">📢</span>
+  </div>
+  <div class="welcome-inner">
+    <div class="logo-badge">🎓</div>
+    <h1 class="welcome-title">Campus Companion <span class="grad-text">AI</span></h1>
+    <p class="welcome-tagline">Your Intelligent School Workspace</p>
+    <p class="welcome-desc">One place for assignments, events, notices, library reminders and AI assistance.</p>
+    <button class="btn btn-primary btn-xl" onclick="showOnboarding()">Get Started →</button>
+  </div>
+</section>
+
+<!-- ============ SCREEN 2: ONBOARDING ============ -->
+<section id="screen-onboarding" class="screen">
+  <div class="onboard-card card">
+    <div class="progress-track"><div class="progress-fill" id="onboard-progress"></div></div>
+    <p class="step-label" id="step-label">Step 1 of 5</p>
+
+    <div class="onboard-step active" data-step="1">
+      <h2>What's your name?</h2>
+      <input class="input" id="in-name" type="text" placeholder="e.g. Aarav Sharma" autocomplete="off" />
+    </div>
+    <div class="onboard-step" data-step="2">
+      <h2>Which class are you in?</h2>
+      <div class="chip-grid" id="chips-class"></div>
+    </div>
+    <div class="onboard-step" data-step="3">
+      <h2>Your section?</h2>
+      <div class="chip-grid" id="chips-section"></div>
+    </div>
+    <div class="onboard-step" data-step="4">
+      <h2>Roll number?</h2>
+      <input class="input" id="in-roll" type="number" placeholder="e.g. 23" />
+    </div>
+    <div class="onboard-step" data-step="5">
+      <h2>Which house are you in?</h2>
+      <div class="chip-grid" id="chips-house"></div>
+    </div>
+
+    <div class="onboard-nav">
+      <button class="btn btn-ghost" id="btn-back" onclick="previousStep()">← Back</button>
+      <button class="btn btn-primary" id="btn-next" onclick="nextStep()">Continue →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3: AI PROCESSING ============ -->
+<section id="screen-loading" class="screen">
+  <div class="loading-inner">
+    <div class="orbit"><div class="orbit-core">🎓</div><div class="orbit-dot"></div></div>
+    <h2 id="loading-msg">Building your school workspace...</h2>
+    <div class="progress-track wide"><div class="progress-fill" id="loading-progress"></div></div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 4: APP ============ -->
+<section id="screen-app" class="screen">
+
+  <!-- TOP NAV -->
+  <header class="topnav">
+    <div class="topnav-left">
+      <div class="logo-mini">🎓</div>
+      <span class="brand">Campus Companion <b>AI</b></span>
+    </div>
+    <nav class="topnav-tabs">
+      <button class="tab active" data-view="dashboard" onclick="showView('dashboard')">Dashboard</button>
+      <button class="tab" data-view="notices" onclick="showView('notices')">Notices</button>
+      <button class="tab" data-view="competitions" onclick="showView('competitions')">Competitions</button>
+      <button class="tab" data-view="library" onclick="showView('library')">Library</button>
+      <button class="tab" data-view="settings" onclick="showView('settings')">Settings</button>
+    </nav>
+    <div class="topnav-right">
+      <div class="search-wrap">
+        <input class="search" id="search-input" placeholder="🔍  Search calendar…" oninput="searchCalendar(this.value)" />
+      </div>
+      <span class="today-chip" id="today-chip"></span>
+      <button class="icon-btn" title="Notifications" onclick="showView('notices')">🔔<span class="dot-badge"></span></button>
+      <div class="avatar" id="nav-avatar">A</div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD VIEW -->
+  <main class="view active" id="view-dashboard">
+    <div class="dash-grid">
+
+      <!-- LEFT SIDEBAR -->
+      <aside class="col-left">
+        <div class="card profile-card">
+          <div class="avatar avatar-lg" id="profile-avatar">A</div>
+          <div>
+            <h3 id="profile-name">Student</h3>
+            <p class="muted" id="profile-meta">Class — · Roll —</p>
+            <span class="house-pill" id="profile-house">House</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">☀️ Today's Snapshot</h4>
+          <ul class="snap-list" id="today-snapshot"></ul>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">📢 Announcements</h4>
+          <ul class="mini-list" id="announcements-list"></ul>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">✅ Attendance</h4>
+          <div class="attend-row"><span class="attend-num">94%</span><span class="muted">this term</span></div>
+          <div class="bar"><div class="bar-fill" style="width:94%"></div></div>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">⚡ Quick Actions</h4>
+          <div class="qa-grid">
+            <button class="qa" onclick="showView('competitions')">🏆<span>Competitions</span></button>
+            <button class="qa" onclick="showView('library')">📚<span>Library</span></button>
+            <button class="qa" onclick="showView('notices')">📢<span>Notices</span></button>
+            <button class="qa" onclick="openAI()">✨<span>Ask AI</span></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER: CALENDAR HERO -->
+      <section class="col-center">
+        <div class="card calendar-card">
+          <div class="cal-header">
+            <div>
+              <h2 id="cal-month-label">Month</h2>
+              <p class="muted" id="cal-sub">Academic Planner</p>
+            </div>
+            <div class="cal-controls">
+              <button class="icon-btn" onclick="previousMonth()" aria-label="Previous month">‹</button>
+              <button class="btn btn-ghost btn-sm" onclick="goToday()">Today</button>
+              <button class="icon-btn" onclick="nextMonth()" aria-label="Next month">›</button>
+            </div>
+          </div>
+          <div class="cal-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <div class="cal-legend">
+            <span><i class="ldot d-assignment"></i>Assignment</span>
+            <span><i class="ldot d-test"></i>Test</span>
+            <span><i class="ldot d-competition"></i>Competition</span>
+            <span><i class="ldot d-event"></i>Event</span>
+            <span><i class="ldot d-notice"></i>Notice</span>
+            <span><i class="ldot d-library"></i>Library</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="col-right">
+        <div class="card ai-card" id="ai-card">
+          <h4 class="card-title">✨ AI Assistant</h4>
+          <div id="ai-suggested">
+            <p class="muted small">Ask me anything about your school life.</p>
+            <button class="sug" onclick="openAI('What do I have tomorrow?')">What do I have tomorrow?</button>
+            <button class="sug" onclick="openAI('What assignments are pending?')">What assignments are pending?</button>
+            <button class="sug" onclick="openAI('Summarize today\'s notices.')">
+    Summarize today's notices.
+</button>
+            <button class="sug" onclick="openAI('What should I prepare today?')">What should I prepare today?</button>
+          </div>
+          <div id="ai-chat" class="hidden">
+            <div class="chat-scroll" id="chat-scroll"></div>
+            <div class="chat-input-row">
+              <input class="input input-sm" id="chat-input" placeholder="Ask anything…" onkeydown="if(event.key==='Enter')sendAI()" />
+              <button class="btn btn-primary btn-sm" onclick="sendAI()">➤</button>
+            </div>
+            <button class="link-btn" onclick="closeAI()">← Back to suggestions</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">💡 Quick Insights</h4>
+          <div id="insights-list"></div>
+        </div>
+
+        <div class="card">
+          <h4 class="card-title">⏰ Upcoming Deadlines</h4>
+          <ul class="mini-list" id="deadlines-list"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- NOTICES VIEW -->
+  <main class="view" id="view-notices">
+    <div class="page-head"><h2>📢 Notices</h2><p class="muted">All school announcements, organized.</p></div>
+    <div class="card-grid" id="notices-grid"></div>
+  </main>
+
+  <!-- COMPETITIONS VIEW -->
+  <main class="view" id="view-competitions">
+    <div class="page-head"><h2>🏆 Competitions</h2><p class="muted">Opportunities to shine.</p></div>
+    <div class="card-grid" id="competitions-grid"></div>
+  </main>
+
+  <!-- LIBRARY VIEW -->
+  <main class="view" id="view-library">
+    <div class="page-head"><h2>📚 Library</h2><p class="muted">Your books and reading journey.</p></div>
+    <h3 class="section-sub">Books Issued</h3>
+    <div class="card-grid" id="library-issued"></div>
+    <h3 class="section-sub">Recommended For You</h3>
+    <div class="card-grid" id="library-reco"></div>
+  </main>
+
+  <!-- SETTINGS VIEW -->
+  <main class="view" id="view-settings">
+    <div class="page-head"><h2>⚙️ Settings</h2><p class="muted">Manage your workspace.</p></div>
+    <div class="settings-grid">
+      <div class="card"><h4 class="card-title">👤 Student Profile</h4><div id="settings-profile"></div></div>
+      <div class="card"><h4 class="card-title">🎨 Theme</h4><p class="muted small">Light · Calm Blue (default)</p></div>
+      <div class="card"><h4 class="card-title">🌐 Language</h4><p class="muted small">English (India)</p></div>
+      <div class="card"><h4 class="card-title">🔔 Notifications</h4><p class="muted small">Assignments · Tests · Notices — On</p></div>
+      <div class="card"><h4 class="card-title">ℹ️ About</h4><p class="muted small">Campus Companion AI v1.0 — Your Intelligent School Workspace.</p></div>
+    </div>
+  </main>
+
+  <!-- DAY DRAWER -->
+  <div class="drawer-overlay" id="drawer-overlay" onclick="closeDayDrawer()"></div>
+  <aside class="day-drawer" id="day-drawer">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-date">—</h2>
+        <p class="muted" id="drawer-sub">—</p>
+      </div>
+      <button class="icon-btn" onclick="closeDayDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+    <div class="drawer-foot">
+      <button class="btn btn-primary btn-block" id="btn-ask-day">✨ Ask AI About This Day</button>
+      <button class="btn btn-ghost btn-block" onclick="markTasksComplete()">✓ Mark Tasks Complete</button>
+    </div>
+  </aside>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
